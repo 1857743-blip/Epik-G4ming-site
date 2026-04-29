@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G.G.S Gamez - Premium Game Collection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold-primary: #d4af37;
+            --gold-light: #ffd700;
+            --gold-dark: #aa8c2c;
+            --black-bg: #0a0a0a;
+            --black-dark: #1a1a1a;
+            --black-surface: #2d2d2d;
+            --black-light: #3a3a3a;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border-color: #444444;
+            --accent: #ffd700;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--black-bg) 0%, var(--black-dark) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 2px solid var(--gold-primary);
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.05) 0%, transparent 100%);
+            margin-bottom: 50px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .header p {
+            color: var(--text-secondary);
+            font-size: 1.1em;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .header .subtitle-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .header .subtitle-link:hover {
+            color: var(--gold-primary);
+            transform: scale(1.05);
+        }
+
+        /* SEARCH BAR */
+        .search-section {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 60px;
+            animation: slideUp 0.8s ease-out 0.1s both;
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 50px 16px 24px;
+            background: var(--black-surface);
+            border: 2px solid var(--gold-primary);
+            border-radius: 50px;
+            color: var(--text-primary);
+            font-size: 1em;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.1);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--gold-light);
+            background: var(--black-light);
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.25),
+                        inset 0 0 20px rgba(212, 175, 55, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-primary);
+            font-size: 1.2em;
+            pointer-events: none;
+        }
+
+        /* CATEGORY SECTIONS */
+        .sections-container {
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+            margin-bottom: 60px;
+        }
+
+        .category-section {
+            animation: fadeIn 0.6s ease-out;
+            scroll-margin-top: 100px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--gold-primary);
+        }
+
+        .category-icon {
+            font-size: 2em;
+        }
+
+        .category-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            font-weight: 700;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .category-header .count {
+            margin-left: auto;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            color: var(--gold-light);
+            font-weight: 600;
+            font-size: 0.9em;
+            border: 1px solid var(--gold-primary);
+        }
+
+        /* BUTTONS GRID */
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 16px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .game-btn {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border: 2px solid var(--gold-primary);
+            padding: 16px 20px;
+            font-size: 0.95em;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            color: var(--text-primary);
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            font-family: 'Inter', sans-serif;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        /* Gold shimmer effect */
+        .game-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -100%;
+            width: 100%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 215, 0, 0.2) 50%,
+                transparent 70%
+            );
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+
+        .game-btn:hover::before {
+            left: 150%;
+        }
+
+        /* Gold glow effect */
+        .game-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.3), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 12px;
+        }
+
+        .game-btn:hover::after {
+            opacity: 1;
+        }
+
+        .game-btn:hover {
+            transform: translateY(-4px) scale(1.03);
+            border-color: var(--gold-light);
+            box-shadow: 
+                0 12px 25px rgba(212, 175, 55, 0.35),
+                0 0 20px rgba(255, 215, 0, 0.2),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+        }
+
+        .game-btn:active {
+            transform: translateY(-2px) scale(0.98);
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25);
+        }
+
+        .empty-message {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1.1em;
+            display: none;
+            font-style: italic;
+        }
+
+        .category-section.empty .empty-message {
+            display: block;
+        }
+
+        .category-section.empty .buttons-grid {
+            display: none;
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+                gap: 14px;
+            }
+
+            .header h1 {
+                font-size: 3em;
+            }
+
+            .category-header h2 {
+                font-size: 1.8em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .header {
+                padding: 40px 20px 30px;
+                margin-bottom: 30px;
+            }
+
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+                gap: 12px;
+            }
+
+            .game-btn {
+                padding: 12px 16px;
+                font-size: 0.85em;
+                min-height: 55px;
+            }
+
+            .category-header h2 {
+                font-size: 1.5em;
+            }
+
+            .search-input {
+                padding: 14px 45px 14px 20px;
+                font-size: 0.95em;
+            }
+
+            .sections-container {
+                gap: 50px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .header {
+                padding: 30px 15px 20px;
+                margin-bottom: 20px;
+                border-bottom: 1px solid var(--gold-primary);
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+                letter-spacing: 1px;
+            }
+
+            .header p {
+                font-size: 0.95em;
+            }
+
+            .buttons-grid {
+                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+                gap: 10px;
+            }
+
+            .game-btn {
+                padding: 10px 12px;
+                font-size: 0.75em;
+                min-height: 50px;
+            }
+
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .category-header h2 {
+                font-size: 1.3em;
+            }
+
+            .category-header .count {
+                align-self: flex-start;
+            }
+
+            .search-input {
+                padding: 12px 40px 12px 16px;
+                font-size: 0.9em;
+            }
+
+            .search-section {
+                margin-bottom: 30px;
+            }
+
+            .sections-container {
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>G.G.S GAMEZ</h1>
+            <p>Premium Game Collection</p>
+            <p>Curated games from G.G.S — 
+                <a href="https://docs.google.com/document/d/1_FmH3BlSBQI7FGgAQL59-ZPe8eCxs35wel6JUyVaG8Q/" 
+                   target="_blank" class="subtitle-link">Have fun →</a>
+            </p>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <div class="search-section">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search games...">
+                <span class="search-icon">🔎</span>
+            </div>
+        </div>
+
+        <!-- GAME SECTIONS -->
+        <div class="sections-container" id="sections-container"></div>
+    </div>
+
+    <script>
+        // Game data structure
+        const gamesData = {
+            'Action': [
+                'Fireboy and Watergirl',
+                'Run 3',
+                'Slope',
+                'Temple Run',
+                'Chrome Dino',
+                'Getting Over It'
+            ],
+            'Puzzle': [
+                '2048',
+                'Tetris',
+                'Cut the Rope',
+                'Portal 2',
+                'Portal',
+                'The Room'
+            ],
+            'Strategy': [
+                'Chess',
+                'Checkers',
+                'Tower Defense',
+                'Civilization VI',
+                'Starcraft II',
+                'Age of Empires'
+            ],
+            'Casual': [
+                'Flappy Bird',
+                'Cookie Clicker',
+                'Candy Crush',
+                'Match 3',
+                'Bubble Shooter',
+                'Angry Birds'
+            ],
+            'Sports': [
+                'Basketball Stars',
+                'Soccer Physics',
+                'Golf With Your Friends',
+                'Rocket League',
+                'NBA 2K24',
+                'FIFA 24'
+            ],
+            'Adventure': [
+                'Minecraft',
+                'Solitaire',
+                'Raft',
+                'Journey',
+                'The Last of Us',
+                'Uncharted'
+            ]
+        };
+
+        const container = document.getElementById('sections-container');
+        const searchInput = document.getElementById('searchInput');
+
+        // Render all sections
+        function renderSections() {
+            container.innerHTML = '';
+            
+            Object.entries(gamesData).forEach(([category, games]) => {
+                const section = document.createElement('div');
+                section.className = 'category-section';
+                section.id = `section-${category.toLowerCase()}`;
+
+                const header = document.createElement('div');
+                header.className = 'category-header';
+                header.innerHTML = `
+                    <span class="category-icon">🎮</span>
+                    <h2>${category}</h2>
+                    <span class="count">${games.length} games</span>
+                `;
+
+                const grid = document.createElement('div');
+                grid.className = 'buttons-grid';
+
+                games.forEach(game => {
+                    const btn = document.createElement('button');
+                    btn.className = 'game-btn';
+                    btn.textContent = game;
+                    btn.title = game;
+                    grid.appendChild(btn);
+                });
+
+                const emptyMsg = document.createElement('div');
+                emptyMsg.className = 'empty-message';
+                emptyMsg.textContent = 'No games found in this category';
+
+                section.appendChild(header);
+                section.appendChild(grid);
+                section.appendChild(emptyMsg);
+                container.appendChild(section);
+            });
+        }
+
+        // Search functionality
+        function performSearch(query) {
+            const lowerQuery = query.toLowerCase().trim();
+
+            Object.entries(gamesData).forEach(([category, games]) => {
+                const section = document.getElementById(`section-${category.toLowerCase()}`);
+                const buttons = section.querySelectorAll('.game-btn');
+                let visibleCount = 0;
+
+                buttons.forEach(btn => {
+                    const gameName = btn.textContent.toLowerCase();
+                    const matches = gameName.includes(lowerQuery);
+                    btn.style.display = matches ? 'flex' : 'none';
+                    if (matches) visibleCount++;
+                });
+
+                // Update count and empty state
+                const countBadge = section.querySelector('.count');
+                countBadge.textContent = `${visibleCount} game${visibleCount !== 1 ? 's' : ''}`;
+
+                if (visibleCount === 0 && lowerQuery) {
+                    section.classList.add('empty');
+                } else {
+                    section.classList.remove('empty');
+                }
+            });
+        }
+
+        // Event listeners
+        searchInput.addEventListener('input', (e) => {
+            performSearch(e.target.value);
+        });
+
+        // Keyboard shortcut (Ctrl+F already works natively)
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === '/') {
+                searchInput.focus();
+            }
+        });
+
+        // Initial render
+        renderSections();
+    </script>
+</body>
+</html>
